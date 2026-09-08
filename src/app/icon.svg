@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48">
+  <!-- Crift Solutions mark — placeholder. Replace with the final brand asset. -->
+  <rect width="48" height="48" rx="11" fill="#211A18"/>
+  <rect x="12" y="11" width="8" height="26" rx="4" fill="#F5F0EA"/>
+  <rect x="15" y="11" width="21" height="8" rx="4" fill="#D5A928"/>
+  <rect x="15" y="29" width="21" height="8" rx="4" fill="#718A96"/>
+  <circle cx="33" cy="24" r="3" fill="#D5A928"/>
+</svg>
