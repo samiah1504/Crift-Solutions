@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppButton";
+import { StickyMobileCTA } from "@/components/StickyMobileCTA";
 
 export default function SiteLayout({
   children,
@@ -16,9 +17,12 @@ export default function SiteLayout({
         Skip to main content
       </a>
       <Navbar />
-      <main id="main-content">{children}</main>
+      <main id="main-content" className="pb-16 md:pb-0">
+        {children}
+      </main>
       <Footer />
       <WhatsAppFloatingButton />
+      <StickyMobileCTA />
     </>
   );
 }

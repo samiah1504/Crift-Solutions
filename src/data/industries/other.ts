@@ -132,6 +132,14 @@ export const other: Industry = {
     completeLabel: "Complete business systems",
     completeRange: "₦1.5M – ₦15M+",
     note: "The workflow study tells you exactly where in the range your needs fall before you commit.",
+    modules: [
+      { name: "Staff Management", from: "From ₦500K" },
+      { name: "Inventory / Asset Tracking", from: "From ₦500K" },
+      { name: "Invoicing & Payments", from: "From ₦500K" },
+      { name: "Customer / Member Records", from: "From ₦500K" },
+      { name: "Business Dashboard", from: "From ₦500K" },
+      { name: "Custom Operations System", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

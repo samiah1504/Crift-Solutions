@@ -160,6 +160,14 @@ export const professionalServices: Industry = {
     completeLabel: "Complete practice system",
     completeRange: "₦2M – ₦8M+",
     note: "Client, engagement and billing modules first; timesheets and portals as the firm adopts the habit.",
+    modules: [
+      { name: "Client & Engagement Management", from: "From ₦750K" },
+      { name: "Invoicing & Receivables", from: "From ₦500K" },
+      { name: "Tasks & Timesheets", from: "From ₦500K" },
+      { name: "Proposals & Quotations", from: "From ₦500K" },
+      { name: "Client Portal", from: "From ₦1M" },
+      { name: "Profitability Reporting", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

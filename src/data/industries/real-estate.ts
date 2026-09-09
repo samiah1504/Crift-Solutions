@@ -159,6 +159,14 @@ export const realEstate: Industry = {
     completeLabel: "Complete real estate system",
     completeRange: "₦750K – ₦10M+",
     note: "Scope varies widely between agencies, developers and property managers — we'll recommend what fits yours.",
+    modules: [
+      { name: "Lead & Client Management", from: "From ₦750K" },
+      { name: "Property Inventory & Listings", from: "From ₦750K" },
+      { name: "Payment & Instalment Tracking", from: "From ₦750K" },
+      { name: "Commission Management", from: "From ₦500K" },
+      { name: "Tenant & Landlord Management", from: "From ₦750K" },
+      { name: "Documentation", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

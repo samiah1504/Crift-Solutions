@@ -4,6 +4,10 @@ import type { Industry } from "@/data/types";
 import { IndustryVisual } from "@/components/mockups/IndustryVisual";
 
 export function IndustryCard({ industry }: { industry: Industry }) {
+  const exampleSystems = industry.systems
+    .filter((s) => !s.name.toLowerCase().startsWith("complete"))
+    .slice(0, 4);
+
   return (
     <Link
       href={`/industries/${industry.slug}`}
@@ -14,9 +18,19 @@ export function IndustryCard({ industry }: { industry: Industry }) {
         <h3 className="font-serif text-lg font-bold text-espresso">
           {industry.shortName}
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-espresso/70">
+        <p className="mt-2 text-sm leading-relaxed text-espresso/70">
           {industry.cardHook}
         </p>
+        <ul className="mt-3 flex flex-1 flex-wrap content-start gap-1.5">
+          {exampleSystems.map((system) => (
+            <li
+              key={system.name}
+              className="rounded-full bg-dustyblue/12 px-2.5 py-1 text-[0.7rem] font-semibold text-dustyblue-dark"
+            >
+              {system.name}
+            </li>
+          ))}
+        </ul>
         <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-dustyblue-dark group-hover:text-espresso">
           See what we build for {industry.shortName.toLowerCase()}
           <ArrowRight

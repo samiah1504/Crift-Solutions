@@ -152,6 +152,14 @@ export const fashionHouses: Industry = {
     completeLabel: "Complete fashion house system",
     completeRange: "₦2M – ₦7M+",
     note: "Start with order tracking and measurements; add production, fabric and accounting as you grow.",
+    modules: [
+      { name: "Orders & Measurements", from: "From ₦500K" },
+      { name: "Production & Tailor Tracking", from: "From ₦750K" },
+      { name: "Deposits, Balances & Invoicing", from: "From ₦500K" },
+      { name: "Fabric / Material Tracking", from: "From ₦500K" },
+      { name: "Customer Management", from: "From ₦500K" },
+      { name: "Staff Management", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

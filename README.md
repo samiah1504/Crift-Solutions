@@ -89,10 +89,11 @@ their ID is set:
 
 Events tracked: `page_view`, `view_industry` (with `industry`/`industry_slug`),
 `view_solution`, `view_pricing`, `click_whatsapp`, `click_phone`,
-`click_consultation`, `lead_started`, `budget_selected`,
-`solution_selected`, `lead_submitted` and `generate_lead` (with industry,
-budget, solutions, source, landing page). **No names, emails, phone
-numbers or other personal data are ever sent to analytics.**
+`click_consultation`, `consultation_started`, `consultation_submitted`,
+`lead_started`, `budget_selected`, `solution_selected`, `lead_submitted`
+and `generate_lead` (with industry, budget, solutions, source, landing
+page). **No names, emails, phone numbers or other personal data are ever
+sent to analytics.**
 
 **Attribution:** first-touch UTM parameters, `gclid`/`fbclid`, landing page
 and referrer are captured on arrival, persisted in `localStorage`, and

@@ -30,9 +30,9 @@ export const solutionCategories: Record<
       "See what is happening across the business without asking anybody — and hold everyone accountable.",
   },
   automation: {
-    name: "Automation",
+    name: "Connection",
     description:
-      "Stop doing by hand what the system can do for you — reminders, notifications, calculations and data movement.",
+      "Stop doing by hand what the system can do for you — automation, integrations, notifications and data moving between your tools without retyping.",
   },
 };
 

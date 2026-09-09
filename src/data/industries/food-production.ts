@@ -138,6 +138,14 @@ export const foodProduction: Industry = {
     completeLabel: "Complete production system",
     completeRange: "₦1M – ₦7M+",
     note: "Costing plus raw material inventory is the highest-impact starting point for most producers.",
+    modules: [
+      { name: "Raw Material Inventory", from: "From ₦750K" },
+      { name: "Production Batches & Costing", from: "From ₦1M" },
+      { name: "Waste & Expiry Tracking", from: "From ₦500K" },
+      { name: "Sales & Invoicing", from: "From ₦500K" },
+      { name: "Supplier Management & Purchasing", from: "From ₦750K" },
+      { name: "Profit Margin Dashboard", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

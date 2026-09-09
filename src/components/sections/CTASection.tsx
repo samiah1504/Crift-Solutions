@@ -12,6 +12,7 @@ export function CTASection({
   secondaryLabel,
   secondaryHref,
   whatsappMessage,
+  footnote,
 }: {
   headline: string;
   copy: string;
@@ -20,6 +21,7 @@ export function CTASection({
   secondaryLabel?: string;
   secondaryHref?: string;
   whatsappMessage?: string;
+  footnote?: string;
 }) {
   return (
     <section className="bg-espresso">
@@ -43,10 +45,12 @@ export function CTASection({
             <WhatsAppInlineButton
               message={whatsappMessage}
               location="cta_section"
+              label="WhatsApp Crift"
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-cream/40 px-7 py-3.5 text-base font-semibold text-cream transition-colors hover:bg-cream/10"
             />
           )}
         </div>
+        {footnote && <p className="mt-5 text-sm text-cream/55">{footnote}</p>}
       </div>
     </section>
   );

@@ -96,6 +96,8 @@ export interface Industry {
     completeLabel: string;
     completeRange: string;
     note?: string;
+    /** Indicative "From ₦X" prices for individual systems. */
+    modules?: { name: string; from: string }[];
   };
   faqs: FAQItem[];
   seo: {

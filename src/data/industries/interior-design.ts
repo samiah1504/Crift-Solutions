@@ -164,6 +164,14 @@ export const interiorDesign: Industry = {
     completeLabel: "Complete studio system",
     completeRange: "₦3M – ₦10M+",
     note: "Project management with profitability is the most common starting point for studios.",
+    modules: [
+      { name: "Client Management", from: "From ₦500K" },
+      { name: "Project Management", from: "From ₦750K" },
+      { name: "Procurement & Suppliers", from: "From ₦750K" },
+      { name: "Quotation & Invoicing", from: "From ₦500K" },
+      { name: "Staff & Artisan Management", from: "From ₦500K" },
+      { name: "Project Profitability", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

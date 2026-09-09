@@ -23,9 +23,9 @@ export default function ContactPage() {
       />
       <div className="mt-10">
         <SectionHeading
-          eyebrow="Contact"
-          title="Let's talk about how your business works."
-          description="You don't need to arrive with a specification. Answer a few questions in your own words — we'll take it from there."
+          eyebrow="Business diagnosis"
+          title="Let's figure out what your business needs."
+          description="You don't need to arrive with a specification. Answer a few questions in your own words — we'll identify what should become a system."
           align="left"
         />
       </div>

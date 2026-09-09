@@ -145,6 +145,14 @@ export const restaurants: Industry = {
     completeLabel: "Complete restaurant system",
     completeRange: "₦2M – ₦8M+",
     note: "Ingredient inventory with recipe costing is where the hidden money usually is.",
+    modules: [
+      { name: "Ingredient Inventory", from: "From ₦750K" },
+      { name: "Recipe / BOM Costing", from: "From ₦750K" },
+      { name: "Purchasing & Suppliers", from: "From ₦500K" },
+      { name: "Staff & Attendance", from: "From ₦500K" },
+      { name: "Sales & Expenses", from: "From ₦500K" },
+      { name: "Branch Management", from: "From ₦1M" },
+    ],
   },
   faqs: [
     {

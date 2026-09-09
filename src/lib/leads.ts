@@ -12,6 +12,24 @@ export const budgetRanges = [
   "₦15M+",
 ] as const;
 
+/** Problem areas offered as quick-select options on the diagnosis form. */
+export const problemAreas = [
+  "Staff accountability",
+  "Inventory",
+  "Orders",
+  "Customers",
+  "Payments",
+  "Invoicing",
+  "Accounting",
+  "Procurement",
+  "Projects",
+  "Attendance",
+  "Reporting",
+  "Branches",
+  "Delivery",
+  "I don't know yet",
+] as const;
+
 export const companySizes = [
   "Just me",
   "2–5 people",
@@ -28,7 +46,7 @@ const solutionSlugs = solutions.map((s) => s.slug);
  * Shared between the client form (react-hook-form resolver) and the API
  * route (server-side validation) so the two can never drift apart.
  */
-export const leadSchema = z.object({
+const leadBaseSchema = z.object({
   name: z.string().trim().min(2, "Please tell us your name").max(120),
   company_name: z.string().trim().max(160).optional().or(z.literal("")),
   email: z.string().trim().email("Please enter a valid email address").max(200),
@@ -45,11 +63,8 @@ export const leadSchema = z.object({
     .or(z.literal("")),
   company_size: z.enum(companySizes).optional().or(z.literal("")),
   current_tools: z.string().trim().max(500).optional().or(z.literal("")),
-  problems: z
-    .string()
-    .trim()
-    .min(10, "Tell us a little more — even two sentences help")
-    .max(3000),
+  problem_areas: z.array(z.enum(problemAreas)).max(14).optional(),
+  problems: z.string().trim().max(3000).optional().or(z.literal("")),
   interested_solutions: z
     .array(z.string().refine((v) => solutionSlugs.includes(v), "Unknown solution"))
     .max(12)
@@ -76,6 +91,23 @@ export const leadSchema = z.object({
       referrer: z.string().max(500).nullable().optional(),
     })
     .optional(),
+});
+
+/**
+ * A lead must describe its problem somehow: either quick-select problem
+ * areas, a free-text description, or both.
+ */
+export const leadSchema = leadBaseSchema.superRefine((data, ctx) => {
+  const hasAreas = (data.problem_areas?.length ?? 0) > 0;
+  const hasText = (data.problems?.trim().length ?? 0) >= 10;
+  if (!hasAreas && !hasText) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["problems"],
+      message:
+        "Pick at least one problem above, or tell us in a sentence or two what isn't working",
+    });
+  }
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;

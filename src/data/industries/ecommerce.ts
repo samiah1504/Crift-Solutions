@@ -150,6 +150,14 @@ export const ecommerce: Industry = {
     completeLabel: "Complete e-commerce operations system",
     completeRange: "₦2M – ₦10M+",
     note: "We integrate with your existing storefront — this is the engine behind it, not a replacement website.",
+    modules: [
+      { name: "Order Management & Fulfilment", from: "From ₦1M" },
+      { name: "Inventory & Stock Sync", from: "From ₦750K" },
+      { name: "Payment Reconciliation", from: "From ₦750K" },
+      { name: "Shipping & Returns", from: "From ₦750K" },
+      { name: "Customer Management", from: "From ₦500K" },
+      { name: "Profitability Dashboard", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

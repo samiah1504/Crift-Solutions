@@ -157,6 +157,14 @@ export const schools: Industry = {
     completeLabel: "Complete school management system",
     completeRange: "₦3M – ₦15M+",
     note: "Most schools start with fee management, then add results, attendance and the parent portal over time.",
+    modules: [
+      { name: "School Fee Management", from: "From ₦500K" },
+      { name: "Result & Report Card System", from: "From ₦750K" },
+      { name: "Student Attendance", from: "From ₦500K" },
+      { name: "Parent Portal", from: "From ₦750K" },
+      { name: "Staff & Teacher Management", from: "From ₦500K" },
+      { name: "Financial Management", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

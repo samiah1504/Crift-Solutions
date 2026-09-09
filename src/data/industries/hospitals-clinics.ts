@@ -164,6 +164,14 @@ export const hospitalsClinics: Industry = {
     completeLabel: "Complete hospital management system",
     completeRange: "₦5M – ₦20M+",
     note: "Pricing depends heavily on departments, user counts and access-control requirements.",
+    modules: [
+      { name: "Appointments & Scheduling", from: "From ₦750K" },
+      { name: "Patient Records & Registration", from: "From ₦1M" },
+      { name: "Billing & Invoicing", from: "From ₦750K" },
+      { name: "Pharmacy Inventory", from: "From ₦750K" },
+      { name: "Antenatal Management", from: "From ₦1M" },
+      { name: "Staff Management", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

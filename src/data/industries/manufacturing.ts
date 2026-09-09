@@ -150,6 +150,14 @@ export const manufacturing: Industry = {
     completeLabel: "Complete manufacturing system",
     completeRange: "₦5M – ₦15M+",
     note: "Most factories start with material control and batch costing, then extend to planning and quality.",
+    modules: [
+      { name: "Raw Material Inventory", from: "From ₦1M" },
+      { name: "Production Batches & BOM Costing", from: "From ₦1.5M" },
+      { name: "Finished Goods & Dispatch", from: "From ₦750K" },
+      { name: "Quality Checks", from: "From ₦750K" },
+      { name: "Procurement & Suppliers", from: "From ₦750K" },
+      { name: "Staff & Shift Management", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

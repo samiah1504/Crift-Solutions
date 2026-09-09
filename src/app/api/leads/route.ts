@@ -58,6 +58,17 @@ export async function POST(request: NextRequest) {
   const data = parsed.data;
   const interestedSolutions = data.interested_solutions ?? [];
 
+  // Quick-select problem areas and free text combine into one readable
+  // problems record for the admin lead view.
+  const problemText = [
+    data.problem_areas?.length
+      ? `Problem areas: ${data.problem_areas.join(", ")}`
+      : null,
+    data.problems?.trim() || null,
+  ]
+    .filter(Boolean)
+    .join("\n\n");
+
   // Honeypot filled → pretend success, store nothing.
   if (data.website && data.website.length > 0) {
     return NextResponse.json({ ok: true });
@@ -91,7 +102,7 @@ export async function POST(request: NextRequest) {
       industry: data.industry || null,
       company_size: data.company_size || null,
       current_tools: data.current_tools || null,
-      problems: data.problems,
+      problems: problemText || null,
       interested_solutions: interestedSolutions,
       budget_range: data.budget_range || null,
       message: data.message || null,

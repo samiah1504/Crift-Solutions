@@ -17,7 +17,7 @@ export function WhatsAppFloatingButton() {
       rel="noopener noreferrer"
       onClick={() => trackClickWhatsApp("floating_button")}
       aria-label="Chat with Crift Solutions on WhatsApp"
-      className="fixed bottom-5 right-5 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white shadow-card-hover transition-transform hover:scale-105"
+      className="fixed bottom-18 right-4 z-40 inline-flex h-13 w-13 items-center justify-center rounded-full bg-[#25D366] p-3.5 text-white shadow-card-hover transition-transform hover:scale-105 md:bottom-5 md:right-5"
     >
       <MessageCircle className="h-6 w-6" aria-hidden="true" />
     </a>

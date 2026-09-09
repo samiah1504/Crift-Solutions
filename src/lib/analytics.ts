@@ -74,6 +74,17 @@ export function trackClickConsultation(location: string): void {
   track("click_consultation", { location });
 }
 
+export function trackConsultationStarted(location: string): void {
+  track("consultation_started", { location });
+}
+
+export function trackConsultationSubmitted(details: {
+  industry?: string;
+  budget?: string;
+}): void {
+  track("consultation_submitted", details);
+}
+
 export function trackLeadStarted(): void {
   track("lead_started");
   trackMeta("InitiateCheckout", { content_category: "lead_form" });

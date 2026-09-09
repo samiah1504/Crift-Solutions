@@ -2,7 +2,12 @@
 
 import { CalendarClock, Mail, MessageCircle, Phone } from "lucide-react";
 import { contactEmail, phoneLink, phoneNumber, whatsappLink, whatsappNumber } from "@/lib/site";
-import { trackClickConsultation, trackClickPhone, trackClickWhatsApp } from "@/lib/analytics";
+import {
+  trackClickConsultation,
+  trackClickPhone,
+  trackClickWhatsApp,
+  trackConsultationStarted,
+} from "@/lib/analytics";
 
 /** Alternative contact channels beside the lead form. */
 export function ContactChannels() {
@@ -57,7 +62,10 @@ export function ContactChannels() {
 
       <div
         className="flex items-start gap-3 rounded-xl border border-taupe/30 bg-espresso p-4 shadow-card"
-        onClick={() => trackClickConsultation("contact_page")}
+        onClick={() => {
+          trackClickConsultation("contact_page");
+          trackConsultationStarted("contact_page");
+        }}
       >
         <CalendarClock className="mt-0.5 h-5 w-5 text-mustard" aria-hidden="true" />
         <span>

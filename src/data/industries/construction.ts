@@ -151,6 +151,14 @@ export const construction: Industry = {
     completeLabel: "Complete construction management system",
     completeRange: "₦3M – ₦15M+",
     note: "Material control plus project expenses is the fastest route to visible savings.",
+    modules: [
+      { name: "Material Inventory & Control", from: "From ₦1M" },
+      { name: "Project & Site Management", from: "From ₦1M" },
+      { name: "Procurement & Purchase Orders", from: "From ₦750K" },
+      { name: "Expenses & Project Accounting", from: "From ₦750K" },
+      { name: "Client Billing & Invoicing", from: "From ₦750K" },
+      { name: "Contractor & Staff Management", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

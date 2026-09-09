@@ -164,6 +164,14 @@ export const hajjUmrah: Industry = {
     completeLabel: "Complete pilgrim management platform",
     completeRange: "₦3M – ₦12M+",
     note: "Built before the season, the system pays for itself in the first busy week.",
+    modules: [
+      { name: "Pilgrim Registration & Records", from: "From ₦750K" },
+      { name: "Payments & Instalments", from: "From ₦750K" },
+      { name: "Passport, Document & Visa Tracking", from: "From ₦750K" },
+      { name: "Groups, Hotels & Room Allocation", from: "From ₦1M" },
+      { name: "Communication & Notifications", from: "From ₦500K" },
+      { name: "Pilgrim Portal", from: "From ₦1M" },
+    ],
   },
   faqs: [
     {

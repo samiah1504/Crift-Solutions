@@ -150,6 +150,14 @@ export const logisticsDistribution: Industry = {
     completeLabel: "Complete logistics platform",
     completeRange: "₦3M – ₦12M+",
     note: "Dispatch with proof of delivery is the highest-impact starting point for most operators.",
+    modules: [
+      { name: "Dispatch & Delivery Tracking", from: "From ₦1M" },
+      { name: "Proof of Delivery", from: "From ₦500K" },
+      { name: "Driver & Vehicle Management", from: "From ₦750K" },
+      { name: "Warehouse & Inventory", from: "From ₦750K" },
+      { name: "Invoicing & Payment Tracking", from: "From ₦500K" },
+      { name: "Trip Expenses & Costing", from: "From ₦750K" },
+    ],
   },
   faqs: [
     {

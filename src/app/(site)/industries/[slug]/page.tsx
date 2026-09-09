@@ -263,6 +263,24 @@ export default async function IndustryPage({ params }: Props) {
             eyebrow="Indicative investment"
             title="What this typically costs"
           />
+          {industry.pricing.modules && industry.pricing.modules.length > 0 && (
+            <div className="mb-5 rounded-xl border border-cream/15 bg-cream/5 p-5 md:p-6">
+              <p className="text-sm font-semibold uppercase tracking-wide text-taupe">
+                Individual systems
+              </p>
+              <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+                {industry.pricing.modules.map((m) => (
+                  <li
+                    key={m.name}
+                    className="flex items-center justify-between gap-3 rounded-lg bg-cream/8 px-4 py-3"
+                  >
+                    <span className="text-sm font-medium text-cream/85">{m.name}</span>
+                    <span className="shrink-0 text-sm font-bold text-mustard">{m.from}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="grid gap-5 md:grid-cols-2">
             <div className="rounded-xl border border-cream/15 bg-cream/5 p-6 md:p-8">
               <p className="text-sm font-semibold uppercase tracking-wide text-taupe">
@@ -277,13 +295,14 @@ export default async function IndustryPage({ params }: Props) {
             </div>
             <div className="rounded-xl border border-mustard/50 bg-mustard/10 p-6 md:p-8">
               <p className="text-sm font-semibold uppercase tracking-wide text-mustard">
-                Complete system
+                Complete {industry.shortName.toLowerCase()} system
               </p>
               <p className="mt-2 font-serif text-3xl font-bold text-cream">
                 {industry.pricing.completeRange}
               </p>
               <p className="mt-3 text-sm leading-relaxed text-cream/70">
-                {industry.pricing.completeLabel}
+                {industry.pricing.completeLabel} Everything above can eventually
+                connect into one platform.
               </p>
             </div>
           </div>

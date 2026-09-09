@@ -145,6 +145,14 @@ export const retail: Industry = {
     completeLabel: "Complete retail system",
     completeRange: "₦3M – ₦10M+",
     note: "Multi-branch operations and barcode hardware affect scope — we'll advise before you commit.",
+    modules: [
+      { name: "Inventory Management", from: "From ₦500K" },
+      { name: "Staff Management & Attendance", from: "From ₦500K" },
+      { name: "Sales & Invoicing", from: "From ₦500K" },
+      { name: "Purchasing & Suppliers", from: "From ₦750K" },
+      { name: "Internal Accounting", from: "From ₦750K" },
+      { name: "Branch Management", from: "From ₦1M" },
+    ],
   },
   faqs: [
     {

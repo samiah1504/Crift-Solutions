@@ -36,21 +36,49 @@ const industryDefaults: Record<string, string[]> = {
 const smallBudgets = new Set(["₦500K–₦1M", "₦1M–₦3M"]);
 const largeBudgets = new Set(["₦10M–₦15M", "₦15M+"]);
 
+/** Diagnosis-form problem areas mapped to the systems that answer them. */
+const problemAreaSolutions: Record<string, string> = {
+  "Staff accountability": "staff-management",
+  Inventory: "inventory-management",
+  Orders: "order-management",
+  Customers: "customer-management",
+  Payments: "invoicing",
+  Invoicing: "invoicing",
+  Accounting: "financial-management",
+  Procurement: "procurement",
+  Projects: "project-management",
+  Attendance: "attendance",
+  Reporting: "reporting",
+  Branches: "business-dashboards",
+  Delivery: "delivery-management",
+};
+
 export function buildRecommendation(input: {
   industry?: string;
   interestedSolutions: string[];
+  problemAreas?: string[];
   budget?: string;
 }): Recommendation {
   const industry = input.industry ? getIndustry(input.industry) : undefined;
 
+  const fromProblemAreas = [
+    ...new Set(
+      (input.problemAreas ?? [])
+        .map((area) => problemAreaSolutions[area])
+        .filter((slug): slug is string => Boolean(slug))
+    ),
+  ];
+
   const slugs =
     input.interestedSolutions.length > 0
       ? input.interestedSolutions
-      : (industryDefaults[input.industry ?? ""] ?? [
-          "business-dashboards",
-          "invoicing",
-          "staff-management",
-        ]);
+      : fromProblemAreas.length > 0
+        ? fromProblemAreas
+        : (industryDefaults[input.industry ?? ""] ?? [
+            "business-dashboards",
+            "invoicing",
+            "staff-management",
+          ]);
 
   const names = slugs
     .map((slug) => getSolution(slug)?.name)

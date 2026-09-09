@@ -145,6 +145,14 @@ export const salonsBeauty: Industry = {
     completeLabel: "Complete salon system",
     completeRange: "₦1.5M – ₦6M+",
     note: "Clients and appointments first; commissions, inventory and memberships when you're ready.",
+    modules: [
+      { name: "Client CRM & Service History", from: "From ₦500K" },
+      { name: "Appointments & Reminders", from: "From ₦500K" },
+      { name: "Staff & Commission Management", from: "From ₦500K" },
+      { name: "Payments & Invoicing", from: "From ₦500K" },
+      { name: "Product Inventory & Sales", from: "From ₦500K" },
+      { name: "Memberships & Packages", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {

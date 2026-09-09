@@ -5,7 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ArrowLeft, ArrowRight, CheckCircle2, Loader2, TriangleAlert } from "lucide-react";
-import { budgetRanges, companySizes, leadSchema, type LeadInput } from "@/lib/leads";
+import { budgetRanges, companySizes, leadSchema, problemAreas, type LeadInput } from "@/lib/leads";
 import { industries } from "@/data/industries";
 import { solutions } from "@/data/solutions";
 import { buildRecommendation, type Recommendation } from "@/lib/recommendation";
@@ -23,7 +23,7 @@ type FormStatus = "editing" | "submitting" | "success" | "error";
 const steps = [
   { title: "About you", fields: ["name", "company_name", "email", "phone"] as const },
   { title: "Your business", fields: ["industry", "company_size", "current_tools"] as const },
-  { title: "What's going wrong", fields: ["problems", "interested_solutions", "budget_range"] as const },
+  { title: "What's going wrong", fields: ["problem_areas", "problems", "interested_solutions", "budget_range"] as const },
   { title: "Anything else", fields: ["message"] as const },
 ];
 
@@ -78,6 +78,7 @@ export function LeadForm() {
       industry: validIndustry,
       company_size: "",
       current_tools: "",
+      problem_areas: [],
       problems: "",
       interested_solutions: [],
       budget_range: "",
@@ -88,6 +89,7 @@ export function LeadForm() {
   });
 
   const selectedSolutions = watch("interested_solutions") ?? [];
+  const selectedProblemAreas = watch("problem_areas") ?? [];
   const selectedBudget = watch("budget_range");
   const selectedIndustry = watch("industry");
 
@@ -101,6 +103,13 @@ export function LeadForm() {
       startedTracked.current = true;
       trackLeadStarted();
     }
+  };
+
+  const toggleProblemArea = (area: (typeof problemAreas)[number]) => {
+    const next = selectedProblemAreas.includes(area)
+      ? selectedProblemAreas.filter((a) => a !== area)
+      : [...selectedProblemAreas, area];
+    setValue("problem_areas", next, { shouldValidate: false });
   };
 
   const toggleSolution = (slug: string) => {
@@ -151,6 +160,7 @@ export function LeadForm() {
         buildRecommendation({
           industry: data.industry || undefined,
           interestedSolutions: data.interested_solutions ?? [],
+          problemAreas: data.problem_areas ?? [],
           budget: data.budget_range || undefined,
         })
       );
@@ -305,13 +315,47 @@ export function LeadForm() {
       {/* STEP 3 — problems, solutions, budget */}
       <div className={cn(step !== 2 && "hidden")}>
         <div className="grid gap-6">
+          <fieldset>
+            <legend className={labelClass}>
+              Where are the biggest problems? *
+            </legend>
+            <p className="mb-2 text-sm text-espresso/55">
+              Pick everything that applies — or &ldquo;I don&apos;t know
+              yet&rdquo; and we&apos;ll figure it out together.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {problemAreas.map((area) => {
+                const checked = selectedProblemAreas.includes(area);
+                return (
+                  <label
+                    key={area}
+                    className={cn(
+                      "cursor-pointer rounded-full border px-3.5 py-2 text-sm font-semibold transition-colors",
+                      checked
+                        ? "border-espresso bg-espresso text-cream"
+                        : "border-taupe/50 bg-white text-espresso/75 hover:border-espresso/50"
+                    )}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={() => toggleProblemArea(area)}
+                      className="sr-only"
+                    />
+                    {area}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
           <div>
             <label htmlFor="lead-problems" className={labelClass}>
-              What&apos;s currently frustrating you? *
+              Tell us more, in your own words
             </label>
             <p className="mb-2 text-sm text-espresso/55">
-              In your own words — what do you do manually, what keeps going
-              wrong, what do you wish you could see at a glance?
+              What do you do manually, what keeps going wrong, what do you wish
+              you could see at a glance?
             </p>
             <textarea
               id="lead-problems"
@@ -445,7 +489,10 @@ export function LeadForm() {
                 Sending…
               </>
             ) : (
-              <>Help Me Figure It Out</>
+              <>
+                Show Me What Crift Can Build
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </>
             )}
           </button>
         )}

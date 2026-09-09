@@ -139,6 +139,14 @@ export const onlineSellers: Industry = {
     completeLabel: "Complete seller system",
     completeRange: "₦750K – ₦3M+",
     note: "Most sellers start with orders, payments and inventory, then add delivery tracking and customer follow-up.",
+    modules: [
+      { name: "Order Management", from: "From ₦500K" },
+      { name: "Inventory & Product Catalogue", from: "From ₦500K" },
+      { name: "Payment Tracking & Invoicing", from: "From ₦500K" },
+      { name: "Customer Database & Follow-up", from: "From ₦500K" },
+      { name: "Delivery Tracking", from: "From ₦500K" },
+      { name: "Profit Dashboard", from: "From ₦500K" },
+    ],
   },
   faqs: [
     {
