@@ -56,7 +56,7 @@ const organizationJsonLd = {
   slogan: siteConfig.tagline,
   description: siteConfig.description,
   url: siteConfig.url,
-  logo: absoluteUrl("/brand/logo-icon.svg"),
+  logo: absoluteUrl("/brand/logo-icon.png"),
   email: contactEmail,
   areaServed: { "@type": "Country", name: "Nigeria" },
 };

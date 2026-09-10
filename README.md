@@ -123,11 +123,18 @@ buttons, contact page) and phone links appear only when configured.
 
 ## Brand assets
 
-`public/brand/` contains **placeholder** SVGs (`logo-light`, `logo-dark`,
-`logo-icon`, `favicon`) plus `src/app/icon.svg` (favicon). Replace them
-with the final assets, keeping the same filenames. The navbar/footer logo
-is the inline SVG in `src/components/ui/Logo.tsx` — swap its paths or
-point it at the files in `/brand`.
+`public/brand/` contains the real Crift Solutions logo assets:
+
+| File | Use |
+| --- | --- |
+| `logo-dark.png` | Full lockup, espresso wordmark — light backgrounds (navbar) |
+| `logo-light.png` | Full lockup, cream wordmark — dark backgrounds (footer) |
+| `logo-icon.png` | Mark only, original colours — light backgrounds |
+| `logo-icon-light.png` | Mark only, cream C — dark backgrounds (admin header) |
+| `favicon.png` | Mark on cream rounded square (also `src/app/icon.png`, the favicon) |
+
+To update the logo later, replace these files keeping the same names —
+`src/components/ui/Logo.tsx` renders them via next/image.
 
 ## Scripts
 

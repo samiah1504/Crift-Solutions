@@ -18,7 +18,7 @@ export default function AdminLayout({
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-6">
             <Link href="/admin" className="flex items-center gap-2 text-cream">
-              <LogoMark className="h-7 w-7" />
+              <LogoMark variant="light" className="h-7 w-7" />
               <span className="text-sm font-bold tracking-wide">CRIFT ADMIN</span>
             </Link>
             <nav aria-label="Admin" className="flex gap-4 text-sm">
