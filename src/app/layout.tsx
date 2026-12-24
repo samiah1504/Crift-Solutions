@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter, DM_Sans } from "next/font/google";
 import { Analytics } from "@/components/analytics/Analytics";
 import { absoluteUrl, contactEmail, siteConfig } from "@/lib/site";
 import "./globals.css";
@@ -10,8 +10,8 @@ const inter = Inter({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+const dmSans = DM_Sans({
+  variable: "--font-dmsans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -67,7 +67,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-NG" className={`${inter.variable} ${jakarta.variable}`}>
+    <html lang="en-NG" className={`${inter.variable} ${dmSans.variable}`}>
       <body className="antialiased">
         <script
           type="application/ld+json"
