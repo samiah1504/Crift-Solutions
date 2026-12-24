@@ -15,8 +15,9 @@
   --color-cream-dark: #ece4d9;
   --color-taupe: #b7a89a;
 
-  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-jakarta), system-ui, -apple-system, sans-serif;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --tracking-tight: -0.01em;
 
   --shadow-card: 0 1px 3px rgb(33 26 24 / 0.06), 0 4px 14px rgb(33 26 24 / 0.05);
   --shadow-card-hover: 0 2px 6px rgb(33 26 24 / 0.08), 0 12px 28px rgb(33 26 24 / 0.1);
