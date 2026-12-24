@@ -52,7 +52,8 @@ mirror these shapes so content can move into the database later.
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. In the SQL editor, run `supabase/migrations/0001_init.sql`, then
-   (optionally) `supabase/seed.sql`.
+   `supabase/migrations/0002_grants.sql`, then (optionally)
+   `supabase/seed.sql`.
 3. Copy the project URL and keys into `.env.local`:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
