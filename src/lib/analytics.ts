@@ -1,10 +1,11 @@
 /**
  * Client-side analytics event helpers.
  *
- * Events go to (when configured via env vars):
+ * Events go to (when configured in /admin/tracking or via env vars):
  *  - GA4 / Google Ads via gtag
  *  - Google Tag Manager via dataLayer
- *  - Meta Pixel via fbq
+ *  - Meta Pixel(s) via fbq
+ *  - TikTok Pixel(s) via ttq
  *
  * IMPORTANT: never pass names, phone numbers, email addresses or any other
  * personal information into these functions. Events carry only behavioural
@@ -18,6 +19,10 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     fbq?: (...args: unknown[]) => void;
+    ttq?: {
+      track: (...args: unknown[]) => void;
+      page: () => void;
+    };
   }
 }
 
@@ -45,11 +50,32 @@ export function trackMeta(event: string, params: EventParams = {}): void {
   }
 }
 
+export function trackTikTok(event: string, params: EventParams = {}): void {
+  if (typeof window === "undefined") return;
+  try {
+    window.ttq?.track(event, params);
+  } catch {
+    // no-op
+  }
+}
+
+/** Page view after a client-side navigation, sent to every tool. */
+export function trackPageView(path: string): void {
+  track("page_view", { page_path: path });
+  try {
+    window.fbq?.("track", "PageView");
+    window.ttq?.page();
+  } catch {
+    // no-op
+  }
+}
+
 /* ---- Meaningful events, per the measurement plan ---- */
 
 export function trackViewIndustry(industry: string, slug: string): void {
   track("view_industry", { industry, industry_slug: slug });
   trackMeta("ViewContent", { content_category: "industry", content_name: slug });
+  trackTikTok("ViewContent", { content_type: "industry", content_id: slug });
 }
 
 export function trackViewSolution(solution: string, slug: string): void {
@@ -63,11 +89,13 @@ export function trackViewPricing(): void {
 export function trackClickWhatsApp(location: string): void {
   track("click_whatsapp", { location });
   trackMeta("Contact", { method: "whatsapp" });
+  trackTikTok("Contact", { description: "whatsapp" });
 }
 
 export function trackClickPhone(location: string): void {
   track("click_phone", { location });
   trackMeta("Contact", { method: "phone" });
+  trackTikTok("Contact", { description: "phone" });
 }
 
 export function trackClickConsultation(location: string): void {
@@ -118,6 +146,10 @@ export function trackLeadSubmitted(details: {
   trackMeta("Lead", {
     content_category: details.industry,
     content_name: details.solutions?.join(","),
+  });
+  trackTikTok("SubmitForm", {
+    content_type: "lead",
+    content_id: details.industry,
   });
   fireGoogleAdsConversion();
 }

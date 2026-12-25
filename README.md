@@ -75,8 +75,15 @@ mirror these shapes so content can move into the database later.
 
 ## Analytics, ads & attribution
 
-All IDs are env-driven — nothing is hard-coded, and scripts only load when
-their ID is set:
+**Tracking IDs are managed in the admin area at `/admin/tracking`:** one
+Google Analytics 4 ID, up to 4 Meta Pixels and up to 4 TikTok Pixels. They
+are stored in Supabase (`site_settings`, key `tracking`), served to the
+browser by `/api/tracking` (edge-cached for 60 s) and go live within about a
+minute — no redeploy. IDs are validated against strict formats on save and
+again when served. Tracking never loads on `/admin` pages.
+
+The env vars below still work as a fallback (admin values take priority),
+and GTM / Google Ads remain env-only. Scripts only load when an ID is set:
 
 | Variable | What it enables |
 | --- | --- |
