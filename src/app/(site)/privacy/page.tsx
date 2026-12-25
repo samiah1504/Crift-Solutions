@@ -58,9 +58,15 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-serif text-xl font-bold text-espresso">4. Analytics and cookies</h2>
             <p className="mt-2">
-              This website may use analytics tools (such as Google Analytics and
-              the Meta Pixel) to measure visits and marketing performance. We do
-              not send your name, email address or phone number to these tools.
+              This website may use analytics and advertising tools (such as
+              Google Analytics, the Meta Pixel and the TikTok Pixel) to measure
+              visits and marketing performance. We do not send your name, email
+              address or phone number to these tools in readable form. When you
+              submit an enquiry, we may share your email address, phone number
+              and name with Meta in a securely hashed (one-way encrypted) form
+              through Meta&apos;s Conversions API, so we can measure which of our
+              adverts lead to enquiries. Meta uses this only to match the
+              enquiry to an advert and cannot read the original details from it.
             </p>
           </div>
           <div>

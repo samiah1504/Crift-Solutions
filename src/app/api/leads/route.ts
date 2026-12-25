@@ -1,7 +1,8 @@
-import { NextRequest, NextResponse } from "next/server";
+import { NextRequest, NextResponse, after } from "next/server";
 import { leadSchema } from "@/lib/leads";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { deriveSourceMedium, emptyAttribution } from "@/lib/attribution";
+import { sendMetaLeadEvent } from "@/lib/meta-capi";
 
 export const runtime = "nodejs";
 
@@ -145,6 +146,31 @@ export async function POST(request: NextRequest) {
     if (interestsError) {
       console.error("Lead interests insert failed:", interestsError.message);
     }
+  }
+
+  // Meta Conversions API: sent after the response so the visitor never
+  // waits on Meta. Only runs for pixels with a token saved in the admin.
+  if (data.event_id) {
+    const eventId = data.event_id;
+    after(() =>
+      sendMetaLeadEvent(supabase, {
+        eventId,
+        leadId: lead.id,
+        name: data.name,
+        email: data.email,
+        phone: data.phone,
+        industry: data.industry,
+        solutions: interestedSolutions,
+        budget: data.budget_range,
+        eventSourceUrl: request.headers.get("referer"),
+        clientIp: ip === "unknown" ? null : ip,
+        userAgent: request.headers.get("user-agent"),
+        fbpCookie: request.cookies.get("_fbp")?.value,
+        fbcCookie: request.cookies.get("_fbc")?.value,
+        fbclid: attribution.fbclid,
+        firstSeenAt: attribution.first_seen_at,
+      })
+    );
   }
 
   return NextResponse.json({ ok: true });

@@ -18,6 +18,18 @@ import {
 } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
+/** Unique ID shared by the browser Pixel and the server Conversions API event. */
+function newEventId(): string {
+  try {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return crypto.randomUUID();
+    }
+  } catch {
+    // fall through
+  }
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+}
+
 type FormStatus = "editing" | "submitting" | "success" | "error";
 
 const steps = [
@@ -129,11 +141,12 @@ export function LeadForm() {
     setStatus("submitting");
     setServerError(null);
     const attribution = getAttribution();
+    const eventId = newEventId();
     try {
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...data, attribution }),
+        body: JSON.stringify({ ...data, attribution, event_id: eventId }),
       });
       const result = (await response.json().catch(() => null)) as
         | { ok: boolean; error?: string }
@@ -155,6 +168,7 @@ export function LeadForm() {
         solutions: data.interested_solutions ?? [],
         source,
         landing_page: attribution.landing_page ?? undefined,
+        eventId,
       });
       setRecommendation(
         buildRecommendation({

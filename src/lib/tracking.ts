@@ -15,13 +15,42 @@ export interface TrackingSettings {
   gaId: string | null;
   metaPixelIds: string[];
   tiktokPixelIds: string[];
+  /**
+   * Admin-only labels (pixel ID → name) so staff can tell pixels apart.
+   * Never sent to the browser: /api/tracking returns only the IDs.
+   */
+  metaPixelNames: Record<string, string>;
+  tiktokPixelNames: Record<string, string>;
 }
 
 export const emptyTrackingSettings: TrackingSettings = {
   gaId: null,
   metaPixelIds: [],
   tiktokPixelIds: [],
+  metaPixelNames: {},
+  tiktokPixelNames: {},
 };
+
+export const MAX_PIXEL_NAME_LENGTH = 60;
+
+export function cleanPixelName(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const name = value.replace(/\s+/g, " ").trim().slice(0, MAX_PIXEL_NAME_LENGTH);
+  return name || null;
+}
+
+function cleanNames(
+  raw: unknown,
+  ids: string[]
+): Record<string, string> {
+  const names: Record<string, string> = {};
+  if (!raw || typeof raw !== "object") return names;
+  for (const id of ids) {
+    const name = cleanPixelName((raw as Record<string, unknown>)[id]);
+    if (name) names[id] = name;
+  }
+  return names;
+}
 
 /** GA4 measurement ID, e.g. G-AB12CD34EF */
 export const GA_ID_PATTERN = /^G-[A-Z0-9]{4,20}$/;
@@ -62,9 +91,73 @@ function cleanList(
 export function parseTrackingSettings(raw: unknown): TrackingSettings {
   if (!raw || typeof raw !== "object") return emptyTrackingSettings;
   const value = raw as Record<string, unknown>;
+  const metaPixelIds = cleanList(value.metaPixelIds, cleanMetaPixelId, MAX_META_PIXELS);
+  const tiktokPixelIds = cleanList(value.tiktokPixelIds, cleanTikTokPixelId, MAX_TIKTOK_PIXELS);
   return {
     gaId: cleanGaId(value.gaId),
-    metaPixelIds: cleanList(value.metaPixelIds, cleanMetaPixelId, MAX_META_PIXELS),
-    tiktokPixelIds: cleanList(value.tiktokPixelIds, cleanTikTokPixelId, MAX_TIKTOK_PIXELS),
+    metaPixelIds,
+    tiktokPixelIds,
+    metaPixelNames: cleanNames(value.metaPixelNames, metaPixelIds),
+    tiktokPixelNames: cleanNames(value.tiktokPixelNames, tiktokPixelIds),
   };
+}
+
+/* ---- Server-side secrets (never sent to the browser) ---- */
+
+/**
+ * Stored under a separate site_settings key so /api/tracking — which only
+ * reads TRACKING_SETTINGS_KEY — can never expose them. Readable only by
+ * signed-in admins (RLS) and the server's service role.
+ */
+export const TRACKING_SECRETS_KEY = "tracking_secrets";
+
+export interface TrackingSecrets {
+  /** Meta Pixel ID → Conversions API access token. */
+  metaCapiTokens: Record<string, string>;
+  /** Optional Events Manager "Test events" code, for checking the setup. */
+  metaTestEventCode: string | null;
+}
+
+export const emptyTrackingSecrets: TrackingSecrets = {
+  metaCapiTokens: {},
+  metaTestEventCode: null,
+};
+
+/** Meta access tokens are long opaque strings of letters and digits. */
+export const META_TOKEN_PATTERN = /^[A-Za-z0-9_-]{30,600}$/;
+/** Test event codes look like TEST12345. */
+export const META_TEST_CODE_PATTERN = /^[A-Z0-9]{4,30}$/;
+
+export function cleanMetaToken(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const token = value.replace(/\s+/g, "");
+  return META_TOKEN_PATTERN.test(token) ? token : null;
+}
+
+export function cleanMetaTestCode(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const code = value.trim().toUpperCase();
+  return META_TEST_CODE_PATTERN.test(code) ? code : null;
+}
+
+export function parseTrackingSecrets(raw: unknown): TrackingSecrets {
+  if (!raw || typeof raw !== "object") return emptyTrackingSecrets;
+  const value = raw as Record<string, unknown>;
+  const tokens: Record<string, string> = {};
+  if (value.metaCapiTokens && typeof value.metaCapiTokens === "object") {
+    for (const [pixelId, token] of Object.entries(value.metaCapiTokens as Record<string, unknown>)) {
+      const id = cleanMetaPixelId(pixelId);
+      const clean = cleanMetaToken(token);
+      if (id && clean) tokens[id] = clean;
+    }
+  }
+  return {
+    metaCapiTokens: tokens,
+    metaTestEventCode: cleanMetaTestCode(value.metaTestEventCode),
+  };
+}
+
+/** Last 4 characters, for showing that a token is saved without revealing it. */
+export function maskToken(token: string): string {
+  return `••••${token.slice(-4)}`;
 }

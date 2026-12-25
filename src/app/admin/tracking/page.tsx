@@ -1,8 +1,10 @@
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import {
+  TRACKING_SECRETS_KEY,
   TRACKING_SETTINGS_KEY,
-  emptyTrackingSettings,
+  maskToken,
+  parseTrackingSecrets,
   parseTrackingSettings,
 } from "@/lib/tracking";
 import { formatDate } from "@/lib/utils";
@@ -21,11 +23,19 @@ export default async function AdminTrackingPage() {
 
   const { data, error } = await supabase
     .from("site_settings")
-    .select("value, updated_at")
-    .eq("key", TRACKING_SETTINGS_KEY)
-    .maybeSingle();
+    .select("key, value, updated_at")
+    .in("key", [TRACKING_SETTINGS_KEY, TRACKING_SECRETS_KEY]);
 
-  const settings = data ? parseTrackingSettings(data.value) : emptyTrackingSettings;
+  const settingsRow = data?.find((row) => row.key === TRACKING_SETTINGS_KEY);
+  const settings = parseTrackingSettings(settingsRow?.value);
+  const secrets = parseTrackingSecrets(
+    data?.find((row) => row.key === TRACKING_SECRETS_KEY)?.value
+  );
+
+  // Only masked tokens ever reach the browser.
+  const savedTokens = Object.fromEntries(
+    Object.entries(secrets.metaCapiTokens).map(([id, token]) => [id, maskToken(token)])
+  );
 
   return (
     <div className="max-w-2xl">
@@ -35,8 +45,8 @@ export default async function AdminTrackingPage() {
         website within about a minute, with no redeploy needed. Leave a box
         empty to switch that tracker off.
       </p>
-      {data?.updated_at && (
-        <p className="mt-1 text-xs text-espresso/45">Last saved {formatDate(data.updated_at)}</p>
+      {settingsRow?.updated_at && (
+        <p className="mt-1 text-xs text-espresso/45">Last saved {formatDate(settingsRow.updated_at)}</p>
       )}
 
       {error ? (
@@ -44,7 +54,11 @@ export default async function AdminTrackingPage() {
           Could not load tracking settings: {error.message}
         </p>
       ) : (
-        <TrackingForm settings={settings} />
+        <TrackingForm
+          settings={settings}
+          savedTokens={savedTokens}
+          testEventCode={secrets.metaTestEventCode}
+        />
       )}
     </div>
   );

@@ -89,7 +89,15 @@ const leadBaseSchema = z.object({
       fbclid: z.string().max(300).nullable().optional(),
       landing_page: z.string().max(500).nullable().optional(),
       referrer: z.string().max(500).nullable().optional(),
+      first_seen_at: z.string().max(40).nullable().optional(),
     })
+    .optional(),
+
+  // Shared browser/server event ID so Meta deduplicates the Lead event
+  // sent by the Pixel and by the Conversions API.
+  event_id: z
+    .string()
+    .regex(/^[A-Za-z0-9-]{8,64}$/)
     .optional(),
 });
 

@@ -101,7 +101,9 @@ Events tracked: `page_view`, `view_industry` (with `industry`/`industry_slug`),
 `lead_started`, `budget_selected`, `solution_selected`, `lead_submitted`
 and `generate_lead` (with industry, budget, solutions, source, landing
 page). **No names, emails, phone numbers or other personal data are ever
-sent to analytics.**
+sent to browser analytics.** The only exception is the server-side Meta
+Conversions API below, which receives them SHA-256 hashed (disclosed in the
+privacy policy).
 
 **Attribution:** first-touch UTM parameters, `gclid`/`fbclid`, landing page
 and referrer are captured on arrival, persisted in `localStorage`, and
@@ -109,9 +111,18 @@ attached to the lead on submission — so a Google Ads visit to
 `/industries/schools` that converts days later on `/contact` still records
 `source=google / medium=cpc / landing_page=/industries/schools`.
 
-Meta **Conversions API**: the lead payload and event names are structured
-so a server-side CAPI forward can be added in `/api/leads` later (send the
-`Lead` event with the same event name/ID used by the Pixel for dedup).
+Meta **Conversions API**: each Meta Pixel in `/admin/tracking` can have a
+name (admin-only label) and a Conversions API access token. When a lead is
+saved, `/api/leads` sends a server-side `Lead` event to every pixel with a
+token (`src/lib/meta-capi.ts`, Graph API v26.0), after the response so the
+visitor never waits. The browser Pixel and the server share one `event_id`,
+so Meta counts the lead once. Email, phone and name are normalised and
+SHA-256 hashed on the server; `_fbp`/`_fbc` cookies (or the stored
+`fbclid`), IP and user agent are included for match quality. Tokens are
+stored in a separate `site_settings` row (`tracking_secrets`) that the public
+`/api/tracking` endpoint never reads, and the admin page only ever shows the
+last 4 characters. An optional test event code routes events to Events
+Manager → Test events while you verify the setup.
 
 ## WhatsApp & phone
 

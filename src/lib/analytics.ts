@@ -36,24 +36,34 @@ export function track(event: string, params: EventParams = {}): void {
   }
 }
 
-export function trackMeta(event: string, params: EventParams = {}): void {
+export function trackMeta(
+  event: string,
+  params: EventParams = {},
+  eventId?: string
+): void {
   if (typeof window === "undefined") return;
   try {
     const standard = ["Lead", "Contact", "ViewContent", "InitiateCheckout"];
+    const options = eventId ? { eventID: eventId } : undefined;
     if (standard.includes(event)) {
-      window.fbq?.("track", event, params);
+      window.fbq?.("track", event, params, options);
     } else {
-      window.fbq?.("trackCustom", event, params);
+      window.fbq?.("trackCustom", event, params, options);
     }
   } catch {
     // no-op
   }
 }
 
-export function trackTikTok(event: string, params: EventParams = {}): void {
+export function trackTikTok(
+  event: string,
+  params: EventParams = {},
+  eventId?: string
+): void {
   if (typeof window === "undefined") return;
   try {
-    window.ttq?.track(event, params);
+    if (eventId) window.ttq?.track(event, params, { event_id: eventId });
+    else window.ttq?.track(event, params);
   } catch {
     // no-op
   }
@@ -132,6 +142,8 @@ export function trackLeadSubmitted(details: {
   solutions?: string[];
   source?: string;
   landing_page?: string;
+  /** Shared with the server-side Conversions API event for deduplication. */
+  eventId?: string;
 }): void {
   const params: EventParams = {
     industry: details.industry,
@@ -143,14 +155,22 @@ export function trackLeadSubmitted(details: {
   track("lead_submitted", params);
   // GA4 recommended event for lead reporting + Google Ads conversions.
   track("generate_lead", params);
-  trackMeta("Lead", {
-    content_category: details.industry,
-    content_name: details.solutions?.join(","),
-  });
-  trackTikTok("SubmitForm", {
-    content_type: "lead",
-    content_id: details.industry,
-  });
+  trackMeta(
+    "Lead",
+    {
+      content_category: details.industry,
+      content_name: details.solutions?.join(","),
+    },
+    details.eventId
+  );
+  trackTikTok(
+    "SubmitForm",
+    {
+      content_type: "lead",
+      content_id: details.industry,
+    },
+    details.eventId
+  );
   fireGoogleAdsConversion();
 }
 
